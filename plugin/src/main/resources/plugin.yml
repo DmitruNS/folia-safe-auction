@@ -1,0 +1,27 @@
+name: FoliaSafeAuction
+version: '${version}'
+main: dev.vorosilov.foliasafeauction.plugin.AuctionPlugin
+api-version: '26.3'
+folia-supported: true
+authors: [Dmitrij Vorošilov]
+description: Crash-safe balance, /pay and auction house for Folia with a MariaDB backend.
+commands:
+  balance:
+    description: Show your balance
+    aliases: [bal]
+    usage: /balance
+  pay:
+    description: Send money to an online player
+    usage: /pay <player> <amount>
+  ah:
+    description: Auction house
+    aliases: [auction]
+    usage: /ah list [page] | sell <price> | buy <id> | cancel <id> | claim
+  ahadmin:
+    description: Auction administration
+    usage: /ahadmin give <player> <amount> | selftest <buyers>
+    permission: foliasafeauction.admin
+permissions:
+  foliasafeauction.admin:
+    description: Use /ahadmin
+    default: op

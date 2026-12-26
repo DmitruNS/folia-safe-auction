@@ -1,0 +1,29 @@
+# FoliaSafeAuction configuration (UTF-8).
+database:
+  host: 127.0.0.1
+  port: 3306
+  name: auction
+  user: auction
+  password: change-me
+  pool-size: 8
+
+auction:
+  # How long a listing stays active, in minutes.
+  duration-minutes: 1440
+  # Commission taken from the seller's proceeds, in basis points (100 = 1%). 0 = no commission.
+  commission-basis-points: 0
+
+delivery:
+  # true on the server whose player data holds the items players collect (on a Velocity network: the survival
+  # server). false on every other server of the network that shares this database, for example a lobby: purchases,
+  # balances and listings work there, but items are only counted and are handed out on the survival server.
+  # Recovery after a crash reads item tags from the local player data, so it must run on one set of player data.
+  enabled: true
+
+economy:
+  # Shown after amounts, for example "12.50 coins".
+  currency-name: coins
+
+# Text file inside this plugin's data folder. Bundled: messages.yml (English),
+# lang/messages_ru.yml (Russian), lang/messages_sr.yml (Serbian, Latin script).
+messages-file: messages.yml

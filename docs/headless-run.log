@@ -1,0 +1,44 @@
+# Headless run, 2026-12-26T00:58Z, docker host, no published ports
+# server:  folia-26.3-31.jar  sha256 c6c4db65d72cad13f3c6b3ebb994298c787db4b71e849ce44153876b349a086e
+# plugin:  folia-safe-auction-0.1.0.jar  sha256 b042fcd8c83c4ef764d8f2ba8b6f13cb32744aed9302594220b186e12ebf89bc
+# db:      mariadb:11.8 container on a private docker network
+# commands sent on the console: ahadmin selftest 32 ; stop
+# (trimmed to plugin start, migration, selftest result and shutdown; the full log has no ERROR, exception or SEVERE lines)
+
+[00:58:24 INFO]: [bootstrap] Loading Folia 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) for Minecraft 26.3
+ - FoliaSafeAuction (0.1.0)
+[00:58:33 INFO]: Starting minecraft server version 26.3
+[00:58:33 INFO]: This server is running Folia version 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) (Implementing API version 26.3.build.31-stable)
+[00:58:35 INFO]: [FoliaSafeAuction] Loading server plugin FoliaSafeAuction v0.1.0
+[00:58:41 INFO]: [FoliaSafeAuction] Enabling FoliaSafeAuction v0.1.0
+[00:58:41 INFO]: [hikari] folia-safe-auction - Starting...
+[00:58:42 INFO]: [hikari] folia-safe-auction - Start completed.
+[00:58:42 INFO]: [FoliaSafeAuction] Database ready, schema version 2
+[00:58:42 INFO]: [FoliaSafeAuction] Deliveries: ON, items are handed out on this server (delivery.enabled: true)
+[00:58:42 INFO]: [FoliaSafeAuction] FoliaSafeAuction enabled
+[00:58:42 INFO]: Done (19.340s)! For help, type "help"
+[00:58:47 INFO]: [FoliaSafeAuction] selftest buyers=32 bought=1 already_sold=31 other=0 listings_sold=1 purchase_deliveries=1 purchase_ledger_rows=1 buyers_debited=1 seller_credit=1000 sum_before=32000 sum_after=32000 elapsed_ms=43 result=OK
+[00:58:47 INFO]: selftest buyers=32 bought=1 already_sold=31 other=0 listings_sold=1 purchase_deliveries=1 purchase_ledger_rows=1 buyers_debited=1 seller_credit=1000 sum_before=32000 sum_after=32000 elapsed_ms=43 result=OK
+[00:58:50 INFO]: Stopping server
+[00:58:50 INFO]: [FoliaSafeAuction] Disabling FoliaSafeAuction v0.1.0
+[00:58:50 INFO]: [hikari] folia-safe-auction - Shutdown initiated...
+[00:58:50 INFO]: [hikari] folia-safe-auction - Shutdown completed.
+[00:58:50 INFO]: [RegionShutdownThread] Saved all worlds
+[00:58:50 INFO]: [RegionShutdownThread] Saved all player data
+
+# database after the selftest (it removes everything it created):
+what	version
+schema_version	1
+schema_version	2
+what	COUNT(*)
+listings_left	0
+what	COUNT(*)
+accounts_left	0
+what	COUNT(*)
+deliveries_left	0
+what	COUNT(*)
+ledger_left	0
+
+# second run, same jar, config delivery.enabled: false (a lobby of a Velocity network); full log also clean:
+[00:59:23 INFO]: [FoliaSafeAuction] Deliveries: OFF, items are only counted here and handed out on the server that has delivery.enabled: true; the requeue journal is not replayed on this server
+[00:59:27 INFO]: selftest buyers=32 bought=1 already_sold=31 other=0 listings_sold=1 purchase_deliveries=1 purchase_ledger_rows=1 buyers_debited=1 seller_credit=1000 sum_before=32000 sum_after=32000 elapsed_ms=44 result=OK

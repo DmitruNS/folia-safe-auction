@@ -1,0 +1,10 @@
+# UTF-8 fixture: Cyrillic and Serbian Latin, the characters that break when a platform charset leaks in.
+prefix: "[Аукцион] "
+ru:
+  alphabet: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  greeting: "Привет, {player}! Баланс: {amount}"
+sr:
+  letters: "č ć š ž đ Č Ć Š Ž Đ"
+  greeting: "Dobrodošli, {player}! Šećer, čaj, žaba, đak."
+mixed:
+  line: "{player}: Ђорђе купио «Мач» за {amount} ✓"
